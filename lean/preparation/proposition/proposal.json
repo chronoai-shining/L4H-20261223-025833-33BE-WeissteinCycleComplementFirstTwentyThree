@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "n-cycle complement graph",
+      "id": "cycle",
+      "lean_fragment": "i ≠ j ∧ (i.val + 1) % n ≠ j.val ∧ (j.val + 1) % n ≠ i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "n-cycle",
+      "id": "order",
+      "lean_fragment": "Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "genus",
+      "lean_fragment": "cycleCoRealizes n g ∧ ∀ h : ℕ, cycleCoRealizes n h → g ≤ h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "rotation",
+      "lean_fragment": "(s v).SameCycle u w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "faces",
+      "lean_fragment": "e.val = (d.val.2, s d.val.2 d.val.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "components",
+      "lean_fragment": "Nat.card (Quot (@cycleCoEdge n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "isolated",
+      "lean_fragment": "Nat.card {v : Fin n // ∀ u : Fin n, ¬ cycleCoEdge v u}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "0,0,0,0,1,1,1,3,3,4,6,7,9,11,13,15,17,20,22,25,28,31,35",
+      "id": "terms",
+      "lean_fragment": "0,0,0,0,1,1,1,3,3,4,6,7,9,11,13,15,17,20,22,25,28,31,35",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "%O A394083 3,8",
+      "id": "indices",
+      "lean_fragment": "k.val + 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Genus",
+      "id": "min",
+      "lean_fragment": "cycleCoMinimum (k.val + 3) (gs k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-18add8fe5f19ee2b61463fffd7fe99e86e52562a",
+  "reading": {
+    "en": {
+      "contribution": "The record includes the orders below eight and fixes the indexing of the exceptional order ten.",
+      "credit": "Eric W. Weisstein recorded the table through order twenty-five. The Open Math Agents work of xor2k and AlbertYe2, with the Euler bound in romechenko’s reduction, covers all eighteen entries from eight through twenty-five. These results do not cover the first five entries. The first two graphs are disconnected.",
+      "motivation": "What are the first twenty-three values, including the disconnected graphs?",
+      "statement": "For $n\\ge3$, let $G_n$ be the simple graph on the residues modulo $n$ where two distinct vertices are adjacent if and only if their difference is neither $1$ nor $-1$ modulo $n$. Thus $G_n$ is obtained by deleting a Hamiltonian cycle from $K_n$. Let $a(n)$ be the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(3),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,1,1,1,3,3,4,6,7)$\n\n$(9,11,13,15,17,20,22,25,28,31,35)$.",
+      "title": "The orientable genera of cycle complements from three to twenty-five vertices"
+    },
+    "zh": {
+      "contribution": "这份记录包含八阶以前的取值，并确定十阶例外在表中的位置。",
+      "credit": "Eric W. Weisstein 给出了到二十五阶的数表。Open Math Agents 中 xor2k 和 AlbertYe2 的结果结合 romechenko 归约中的欧拉下界，覆盖八至二十五阶的十八项。表中的三至七阶不在这些结果的范围内，其中三阶和四阶的图不连通。",
+      "motivation": "包括最初的不连通图在内，前二十三项的值是多少？",
+      "statement": "对 $n\\ge3$，设简单图 $G_n$ 的顶点为模 $n$ 的剩余类。两个不同顶点相邻当且仅当它们的差模 $n$ 既不等于 $1$ 也不等于 $-1$。这就是从完全图 $K_n$ 中删去一个哈密顿圈的所有边后得到的图。记 $a(n)$ 为能将 $G_n$ 无交叉嵌入其中的闭连通可定向曲面的最小亏格。按行从左至右，$a(3),\\ldots,a(25)$ 的值依次为\n\n$(0,0,0,0,1,1,1,3,3,4,6,7)$\n\n$(9,11,13,15,17,20,22,25,28,31,35)$。",
+      "title": "三至二十五阶圈补图的可定向亏格"
+    }
+  },
+  "repository": "lean4human/L4H-20261223-025833-33BE-WeissteinCycleComplementFirstTwentyThree",
+  "review_scope": {
+    "boundary_cases": "The first graph has three isolated vertices. The next consists of two disjoint edges. The list uses order three at index zero.",
+    "correspondence": {
+      "conclusion": "The ordered list of twenty-three minimum orientable genera.",
+      "correspondence": "Labels are residues from zero up to one less than the order. Both cyclic neighbors and the vertex itself are excluded. Each permutation fixes nonneighbors and has the neighbors in one orbit. Successive turns on directed edges determine face orbits. Every isolated vertex adds a face. The adjacency quotient counts the components. Euler characteristics are added across components and the equation is doubled to use the dart count. The condition on the genus requires both attainment and minimality. The first graph has three isolated vertices. The next consists of two disjoint edges. The list uses order three at index zero.",
+      "definitions": "Only simple undirected graphs are used. The order is the number of cycle vertices. Genus $0$ means an embedding in the sphere.",
+      "hypotheses": "Every order from three through twenty-five.",
+      "reviewer": "site-review-Yddi8J3CWQ3r54I1Y_2V7M4A0al3C1qJVLSWVeNUryg",
+      "scope": "The first graph has three isolated vertices. The next consists of two disjoint edges. The list uses order three at index zero.",
+      "source_statement": "For $n\\ge3$, let $G_n$ be the simple graph on the residues modulo $n$ where two distinct vertices are adjacent if and only if their difference is neither $1$ nor $-1$ modulo $n$. Thus $G_n$ is obtained by deleting a Hamiltonian cycle from $K_n$. Let $a(n)$ be the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(3),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,1,1,1,3,3,4,6,7)$\n\n$(9,11,13,15,17,20,22,25,28,31,35)$."
+    },
+    "dependencies": "Finite permutations, cycle orbits, connected components, Euler characteristic and rational ceilings.",
+    "domains": "Only simple undirected graphs are used. The order is the number of cycle vertices. Genus $0$ means an embedding in the sphere.",
+    "nonvacuity": "The four-cycle complement consists of two edges and has genus zero.",
+    "preparer": "site-publication-18add8fe5f19ee2b61463fffd7fe99e86e52562a",
+    "reviewer": "site-review-Yddi8J3CWQ3r54I1Y_2V7M4A0al3C1qJVLSWVeNUryg",
+    "source_sha256": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf",
+    "target_digest": "4c10cf3516f7df07459cc831673577ab9843c1554723ee694b1f1423ceea79f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric W. Weisstein"
+    ],
+    "locator": "OEIS A394083, revision 12, lines 2 and 3, the twenty-three recorded genera, with the offset on line 13",
+    "path": "README.md",
+    "prior_credit": "Eric W. Weisstein recorded the table through order twenty-five. The Open Math Agents work of xor2k and AlbertYe2, with the Euler bound in romechenko’s reduction, covers all eighteen entries from eight through twenty-five. These results do not cover the first five entries. The first two graphs are disconnected.",
+    "revision": "18add8fe5f19ee2b61463fffd7fe99e86e52562a",
+    "sha256": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf"
+  },
+  "source_digest": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf",
+  "sources": {
+    "README.md": {
+      "sha256": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.Data.Rat.Floor\n\ndef cycleCoEdge {n : ℕ} (i j : Fin n) : Prop :=\n  i ≠ j ∧ (i.val + 1) % n ≠ j.val ∧ (j.val + 1) % n ≠ i.val\n\nabbrev cycleCoArc (n : ℕ) := {d : Fin n × Fin n // cycleCoEdge d.1 d.2}\n\ndef cycleCoRotation (n : ℕ) (s : Fin n → Equiv.Perm (Fin n)) : Prop :=\n  (∀ v u, ¬ cycleCoEdge v u → s v u = u) ∧\n  ∀ v u w, cycleCoEdge v u → cycleCoEdge v w → (s v).SameCycle u w\n\nnoncomputable def cycleCoFaces (n : ℕ) (s : Fin n → Equiv.Perm (Fin n)) : ℕ :=\n  Nat.card (Quot (fun d e : cycleCoArc n => e.val = (d.val.2, s d.val.2 d.val.1))) +\n    Nat.card {v : Fin n // ∀ u : Fin n, ¬ cycleCoEdge v u}\n\ndef cycleCoRealizes (n g : ℕ) : Prop :=\n  ∃ s : Fin n → Equiv.Perm (Fin n), cycleCoRotation n s ∧\n    2 * (n : ℤ) - (Nat.card (cycleCoArc n) : ℤ) + 2 * (cycleCoFaces n s : ℤ) =\n      4 * (Nat.card (Quot (@cycleCoEdge n)) : ℤ) - 4 * (g : ℤ)\n\ndef cycleCoMinimum (n g : ℕ) : Prop :=\n  cycleCoRealizes n g ∧ ∀ h : ℕ, cycleCoRealizes n h → g ≤ h\n\ndef cycleCoEuler (n : ℕ) : ℤ := ⌈(((n : ℚ) ^ 2 - 9 * n + 12) / 12)⌉\n\ndef wishpool_target_prop : Prop :=\n  ∃ gs : Fin 23 → ℕ,\n    List.ofFn gs = [0,0,0,0,1,1,1,3,3,4,6,7,9,11,13,15,17,20,22,25,28,31,35] ∧\n    ∀ k : Fin 23, cycleCoMinimum (k.val + 3) (gs k)\n",
+    "state": "preparing",
+    "target_digest": "4c10cf3516f7df07459cc831673577ab9843c1554723ee694b1f1423ceea79f5"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=3 no pair survives, at n=4 the complementary graph is two disjoint edges, and at n=5 each vertex has degree two.",
+      "clause": "cycle",
+      "conclusion": "The relation is symmetric under interchanging i and j and is irreflexive. Thus its arcs give the undirected complement of the n-cycle.",
+      "definitions": "The three conjuncts exclude equality, the successor of i, and the predecessor of i. The last exclusion also removes the cyclic closing edge.",
+      "dependencies": "The definition uses modular natural-number arithmetic on Fin n and does not assume a linear rather than cyclic boundary.",
+      "hypotheses": "The table uses n from 3 to 25 and the conjecture uses n at least 8, so the two cyclic neighbors of each vertex are distinct from the vertex itself.",
+      "nonvacuity": "For n at least 4 the pair of residues 0 and 2 is an edge; n=3 has genuinely isolated vertices rather than an ill-defined graph.",
+      "quantifiers": "For each order n and every ordered pair of residues i and j the test is applied on Fin n, with no extra ordering of the vertices.",
+      "scope_and_credit": "This is the standard cycle-complement graph of OEIS line 3 and the same dart predicate in the pinned Open Math Agents statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest recorded order is 3 and the last is 25; the general conjecture begins at 8, where the graph has 8 vertices.",
+      "clause": "order",
+      "conclusion": "There are exactly n vertices, including isolated vertices, regardless of whether the cycle complement is connected.",
+      "definitions": "Fin n is the set of natural representatives 0 through n minus one, with exactly n elements; the modular edge test realizes residues.",
+      "dependencies": "This relies only on the usual cardinality of Fin and the outer quantifiers, not on any hypothesis about embeddings.",
+      "hypotheses": "The finite target uses k from Fin 23 with n=k.val+3; the conjecture explicitly requires 8 at most n. Both ensure at least three vertices.",
+      "nonvacuity": "Each allowed Fin n contains 0, and all later computations refer to this actual vertex set without assuming a nonempty edge type.",
+      "quantifiers": "The vertex type is Fin n for each outer natural-number order; both target conclusions use precisely their stated finite or infinite range of n.",
+      "scope_and_credit": "The order and offset agree with the source title and percent-O line 13; the formal model adds no hidden numerical restrictions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the three isolated vertices have total genus zero. At n=4 the two single-edge components also have total genus zero.",
+      "clause": "genus",
+      "conclusion": "Both the upper attainment and lower exclusion clauses are required, so a rotation of an arbitrary higher genus would not suffice.",
+      "definitions": "CycleCoRealizes encodes the oriented rotation system and Euler equation; cycleCoMinimum combines existence with the universal minimizing comparison.",
+      "dependencies": "The standard rotation-system correspondence caps the boundary cycles and gives one surface per connected component; minimum genus is additive over components as documented by MathWorld.",
+      "hypotheses": "The graph is finite, undirected and simple. For several components the model uses the sum of the genera of their cellular surfaces.",
+      "nonvacuity": "Permuting the neighbors in a cycle at each vertex yields a rotation system for every graph; that system determines finite oriented cellular surfaces.",
+      "quantifiers": "For each proposed natural genus g there must exist a realizing rotation system, and every natural h realized by any system must satisfy g at most h.",
+      "scope_and_credit": "The source asks for the least orientable genus, not a crossing number. The combinatorial Euler model uses the same invariant and preserves this distinction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A degree-zero vertex is fixed everywhere; at a degree-one vertex the sole neighbor is fixed as well, correctly giving a one-element cyclic order.",
+      "clause": "rotation",
+      "conclusion": "The SameCycle condition places all neighbors in one orbit for that vertex, exactly the cyclic local ordering needed for an oriented ribbon graph.",
+      "definitions": "Each s v is a permutation of the full vertex type; fixing the complement of its neighbor set forces it to preserve the neighbor set.",
+      "dependencies": "This uses Equiv.Perm and SameCycle from the imported permutation library; the adjacency-preservation conclusion follows from injectivity and the fixed non-neighbors.",
+      "hypotheses": "Simple graph adjacency is symmetric, so reversal takes an arc to the arc at its head and the next rotation is defined within the correct neighbor set.",
+      "nonvacuity": "Any enumeration of the finite neighbor set defines the requisite cyclic permutation, including the degenerate degree-zero and degree-one cases.",
+      "quantifiers": "For every vertex v all non-neighbors u are fixed and for every pair of neighbors u and w the same-cycle condition is imposed.",
+      "scope_and_credit": "The model parallels OMA.S_oeis_a394083.IsRotation, which instead uses a single permutation of darts preserving each tail, and is equivalent by extension by fixed points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one isolated vertex there are no associated arcs but one sphere face is required; at n=3 the quotient on arcs is empty and the extra term is three.",
+      "clause": "faces",
+      "conclusion": "The equivalence generated by the successor is exactly its orbit relation, so Nat.card of the quotient counts face orbits, not the lengths or number of arcs.",
+      "definitions": "The successor relation sends (u,v) to (v,s v u). With the rotation hypotheses it is the graph of the permutation given by reversal followed by the head rotation.",
+      "dependencies": "This uses the ordinary Quot construction of the equivalence generated by a relation; the pinned OMA face definition uses SameCycle of the equivalent dart permutation.",
+      "hypotheses": "Fixing all non-neighbors and permuting neighbors ensures the successor is a legal arc; its inverse uses reverse and the inverse head rotation.",
+      "nonvacuity": "For a nonempty connected component carrying an edge, each dart is in precisely one finite successor orbit; for an isolated component the extra summand supplies its face.",
+      "quantifiers": "For fixed n and a realizing rotation, the quotient is formed on every legal directed arc, and an additional face is counted for every isolated vertex.",
+      "scope_and_credit": "The independent rotation replay counted cycles of exactly this successor, without trusting atlas labels, giving the face counts and genera of all twenty cited atlases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n=3 the relation contains no edges and C=3. For n=4 it contains two disjoint edges and C=2. From n=5 the complement is connected.",
+      "clause": "components",
+      "conclusion": "Writing C for the quotient cardinal, the right side 4 C minus 4 g accounts for the sum of Euler characteristics of the orientable closed components.",
+      "definitions": "An adjacency relation need not itself be transitive; Quot identifies its endpoints and generates the symmetric and transitive equivalence of graph connectivity.",
+      "dependencies": "The standard additive genus law for disconnected graphs connects the rotation surfaces of these components to the least genus on a connected ambient surface.",
+      "hypotheses": "The edge relation is undirected and irreflexive and the graph is finite. The quotient finite cardinal therefore counts graph components.",
+      "nonvacuity": "Each isolated vertex forms its own quotient class, so even an edgeless graph on three vertices has three components and a defined Euler equation.",
+      "quantifiers": "Nat.card of Quot of cycleCoEdge is taken on the entire Fin n, so every vertex, not merely incident vertices, occurs in the connected-component count.",
+      "scope_and_credit": "This generalizes the pinned OMA connected-graph equation on orders at least 8, as necessary for the first two entries of the OEIS table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the arc quotient has zero classes and the isolated subtype has three members, giving F=3 and C=3, hence genus zero.",
+      "clause": "isolated",
+      "conclusion": "Each isolated vertex contributes one vertex, no edge, one face and one component, giving zero genus in the doubled Euler equation.",
+      "definitions": "The condition forall u, not cycleCoEdge v u is the ordinary definition of an isolated vertex, including the entire empty-edge graph.",
+      "dependencies": "The isolated-vertex term is combined with the quotient component count, so the Euler invariant is preserved when adding or removing an isolated point.",
+      "hypotheses": "This correction is needed because isolated components contribute no dart but their cellular embedding on a sphere has one face.",
+      "nonvacuity": "For n=4 neither endpoint of the two disjoint edges is isolated; the correction is zero. For n at least 5 every vertex has positive degree.",
+      "quantifiers": "The subtype ranges over every vertex and retains exactly those for which there is no adjacent vertex; its cardinal is added to the face count.",
+      "scope_and_credit": "The source includes small disconnected graphs and the wheel-complement remark. This extra term preserves both, unlike a formula restricted to connected graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first entry a(3)=0 and last entry a(25)=35 agree; a(7)=1 and a(10)=3 are the only deviations from the ceiling in the recorded range.",
+      "clause": "terms",
+      "conclusion": "List.ofFn gs equals that entire literal list, including the ones at seven, eight and nine and the exceptional three at ten.",
+      "definitions": "The natural list is exactly the twenty-three integers printed in the percent-S line of the frozen OEIS record.",
+      "dependencies": "The verified integer replay independently checked the literal list and source offset; the rotation replay checked all five small-order minima.",
+      "hypotheses": "The order offset is 3 and the list is a sequence of nonnegative genera, so no sign or index convention changes the entries.",
+      "nonvacuity": "There are 23 listed values and Fin 23 has 23 elements, so the list equality can be satisfied by exactly the indicated lookup function.",
+      "quantifiers": "The existential function gs has domain Fin 23, and List.ofFn enumerates every index in order, rather than specifying only a partial set of values.",
+      "scope_and_credit": "These are the reported values of Weisstein, rather than a recurrence or a guessed formula substituted for the table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=0 the graph has three vertices, k=4 corresponds to seven, k=7 to ten, and k=22 to twenty-five.",
+      "clause": "indices",
+      "conclusion": "The equality of the list and the universal minimum predicate use the same function gs, so no table entry escapes the genus assertion.",
+      "definitions": "Index zero through twenty-two shifts to orders three through twenty-five, matching the offset 3 in the percent-O line.",
+      "dependencies": "Fin 23 and List.ofFn use their standard finite ordering, and the addition by three implements the source offset explicitly.",
+      "hypotheses": "The offset is an additive three, not indexing from the start of the conjectured range eight; every displayed term remains within a permitted graph order.",
+      "nonvacuity": "Every natural order n with 3 at most n at most 25 has the unique index n minus three; hence no listed order is omitted.",
+      "quantifiers": "For every k in Fin 23 the proposition uses the graph order k.val+3, linking each position of the list to a vertex count.",
+      "scope_and_credit": "The source percent-O line 13 identifies the start at three, preserving the exact small cases omitted from the external conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edgeless case at n=3 and the two-edge disconnected case at n=4 are handled by the corrected component and isolated-face terms.",
+      "clause": "min",
+      "conclusion": "This asserts the minimum for each specified graph, rather than only existence of a graph drawing of that genus.",
+      "definitions": "CycleCoMinimum contains a realizing rotation and a comparison against every other realizing natural genus.",
+      "dependencies": "The prior H1 proof handles eight and ten, H2 the triangular residues, and the explicit atlas rotations cover all remaining listed orders from eleven onward.",
+      "hypotheses": "The graph and shifted index are those of the corresponding list item, with the same rotation model across the whole finite range.",
+      "nonvacuity": "The concrete finite graph models and list are not empty; independent enumeration for orders three through seven gave minima 0,0,0,0,1.",
+      "quantifiers": "For all twenty-three indices the conjunction cycleCoMinimum is required; the existential list alone cannot prove the proposed genus data.",
+      "scope_and_credit": "The complete finite table is distinct from the open unrestricted conjecture, and the five initial orders are outside the cited OMA general statement.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "932ca904f7a509682a420a1c531eddd6634df4e80b8ac934873ba760a43c5f6f",
+  "repository": "lean4human/L4H-20261223-025833-33BE-WeissteinCycleComplementFirstTwentyThree",
+  "reviewer_operation": "site-review-Yddi8J3CWQ3r54I1Y_2V7M4A0al3C1qJVLSWVeNUryg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact finite source list, its offset, graph definition, and both directions of the minimum-genus assertion are all covered. The rotation and face quotient encode the orientable cellular surfaces, with explicit corrections for disconnected and isolated components. No order in 3 through 25 is skipped. The original table and both-language publication values were compared, and the private target compiles unchanged.",
+  "source_digest": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf",
+  "target_id": "proposition"
+}

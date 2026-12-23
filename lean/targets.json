@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "4c10cf3516f7df07459cc831673577ab9843c1554723ee694b1f1423ceea79f5",
-      "source": {
-        "revision": "18add8fe5f19ee2b61463fffd7fe99e86e52562a",
-        "path": "README.md",
-        "sha256": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf",
-        "authors": [
-          "Eric W. Weisstein"
-        ],
-        "locator": "OEIS A394083, revision 12, lines 2 and 3, the twenty-three recorded genera, with the offset on line 13",
-        "prior_credit": "Eric W. Weisstein recorded the table through order twenty-five. The Open Math Agents work of xor2k and AlbertYe2, with the Euler bound in romechenko’s reduction, covers all eighteen entries from eight through twenty-five. These results do not cover the first five entries. The first two graphs are disconnected."
-      },
       "reading": {
         "en": {
           "statement": "For $n\\ge3$, let $G_n$ be the simple graph on the residues modulo $n$ where two distinct vertices are adjacent if and only if their difference is neither $1$ nor $-1$ modulo $n$. Thus $G_n$ is obtained by deleting a Hamiltonian cycle from $K_n$. Let $a(n)$ be the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(3),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,1,1,1,3,3,4,6,7)$\n\n$(9,11,13,15,17,20,22,25,28,31,35)$.",
@@ -35,7 +23,43 @@
           "title": "三至二十五阶圈补图的可定向亏格",
           "value": "这份记录包含八阶以前的取值，并确定十阶例外在表中的位置。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first graph has three isolated vertices. The next consists of two disjoint edges. The list uses order three at index zero.",
+        "correspondence": {
+          "conclusion": "The ordered list of twenty-three minimum orientable genera.",
+          "correspondence": "Labels are residues from zero up to one less than the order. Both cyclic neighbors and the vertex itself are excluded. Each permutation fixes nonneighbors and has the neighbors in one orbit. Successive turns on directed edges determine face orbits. Every isolated vertex adds a face. The adjacency quotient counts the components. Euler characteristics are added across components and the equation is doubled to use the dart count. The condition on the genus requires both attainment and minimality. The first graph has three isolated vertices. The next consists of two disjoint edges. The list uses order three at index zero.",
+          "definitions": "Only simple undirected graphs are used. The order is the number of cycle vertices. Genus $0$ means an embedding in the sphere.",
+          "hypotheses": "Every order from three through twenty-five.",
+          "reviewer": "site-review-Yddi8J3CWQ3r54I1Y_2V7M4A0al3C1qJVLSWVeNUryg",
+          "scope": "The first graph has three isolated vertices. The next consists of two disjoint edges. The list uses order three at index zero.",
+          "source_statement": "For $n\\ge3$, let $G_n$ be the simple graph on the residues modulo $n$ where two distinct vertices are adjacent if and only if their difference is neither $1$ nor $-1$ modulo $n$. Thus $G_n$ is obtained by deleting a Hamiltonian cycle from $K_n$. Let $a(n)$ be the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(3),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,1,1,1,3,3,4,6,7)$\n\n$(9,11,13,15,17,20,22,25,28,31,35)$."
+        },
+        "dependencies": "Finite permutations, cycle orbits, connected components, Euler characteristic and rational ceilings.",
+        "domains": "Only simple undirected graphs are used. The order is the number of cycle vertices. Genus $0$ means an embedding in the sphere.",
+        "evidence": {
+          "audit_sha256": "111f16c1c734bff049e270ed2255bb1251b7cb3be85e1105b2a05741dc2b92d5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "932ca904f7a509682a420a1c531eddd6634df4e80b8ac934873ba760a43c5f6f"
+        },
+        "nonvacuity": "The four-cycle complement consists of two edges and has genus zero.",
+        "preparer": "site-publication-18add8fe5f19ee2b61463fffd7fe99e86e52562a",
+        "reviewer": "site-review-Yddi8J3CWQ3r54I1Y_2V7M4A0al3C1qJVLSWVeNUryg",
+        "source_sha256": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf",
+        "target_digest": "4c10cf3516f7df07459cc831673577ab9843c1554723ee694b1f1423ceea79f5"
+      },
+      "source": {
+        "authors": [
+          "Eric W. Weisstein"
+        ],
+        "locator": "OEIS A394083, revision 12, lines 2 and 3, the twenty-three recorded genera, with the offset on line 13",
+        "path": "README.md",
+        "prior_credit": "Eric W. Weisstein recorded the table through order twenty-five. The Open Math Agents work of xor2k and AlbertYe2, with the Euler bound in romechenko’s reduction, covers all eighteen entries from eight through twenty-five. These results do not cover the first five entries. The first two graphs are disconnected.",
+        "revision": "18add8fe5f19ee2b61463fffd7fe99e86e52562a",
+        "sha256": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf"
+      },
+      "state": "ready",
+      "target_digest": "4c10cf3516f7df07459cc831673577ab9843c1554723ee694b1f1423ceea79f5"
     }
   }
 }

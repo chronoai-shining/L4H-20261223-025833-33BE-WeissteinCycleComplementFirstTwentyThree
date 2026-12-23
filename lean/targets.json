@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-025833-33BE-WeissteinCycleComplementFirstTwentyThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "4c10cf3516f7df07459cc831673577ab9843c1554723ee694b1f1423ceea79f5",
+      "source": {
+        "revision": "18add8fe5f19ee2b61463fffd7fe99e86e52562a",
+        "path": "README.md",
+        "sha256": "7d6f4457b66804151d89b0169cb71e8520e26dc1d6a517f1e47af3d6ae8a56bf",
+        "authors": [
+          "Eric W. Weisstein"
+        ],
+        "locator": "OEIS A394083, revision 12, lines 2 and 3, the twenty-three recorded genera, with the offset on line 13",
+        "prior_credit": "Eric W. Weisstein recorded the table through order twenty-five. The Open Math Agents work of xor2k and AlbertYe2, with the Euler bound in romechenko’s reduction, covers all eighteen entries from eight through twenty-five. These results do not cover the first five entries. The first two graphs are disconnected."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge3$, let $G_n$ be the simple graph on the residues modulo $n$ where two distinct vertices are adjacent if and only if their difference is neither $1$ nor $-1$ modulo $n$. Thus $G_n$ is obtained by deleting a Hamiltonian cycle from $K_n$. Let $a(n)$ be the least genus of a closed connected orientable surface in which $G_n$ embeds without crossings. The values of $a(3),\\ldots,a(25)$ in order are\n\n$(0,0,0,0,1,1,1,3,3,4,6,7)$\n\n$(9,11,13,15,17,20,22,25,28,31,35)$.",
+          "title": "The orientable genera of cycle complements from three to twenty-five vertices",
+          "value": "The record includes the orders below eight and fixes the indexing of the exceptional order ten."
+        },
+        "zh": {
+          "statement": "对 $n\\ge3$，设简单图 $G_n$ 的顶点为模 $n$ 的剩余类。两个不同顶点相邻当且仅当它们的差模 $n$ 既不等于 $1$ 也不等于 $-1$。这就是从完全图 $K_n$ 中删去一个哈密顿圈的所有边后得到的图。记 $a(n)$ 为能将 $G_n$ 无交叉嵌入其中的闭连通可定向曲面的最小亏格。按行从左至右，$a(3),\\ldots,a(25)$ 的值依次为\n\n$(0,0,0,0,1,1,1,3,3,4,6,7)$\n\n$(9,11,13,15,17,20,22,25,28,31,35)$。",
+          "title": "三至二十五阶圈补图的可定向亏格",
+          "value": "这份记录包含八阶以前的取值，并确定十阶例外在表中的位置。"
+        }
+      }
+    }
+  }
 }
